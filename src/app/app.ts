@@ -10,7 +10,9 @@ import { MissionService } from './mission.service';
   selector: 'app-root',
   imports: [],
   templateUrl: './app.html',
-  styleUrl: './app.scss',
+  host: {
+    class: 'block min-h-screen bg-gray-50 px-4 py-8 font-sans text-gray-800',
+  },
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
