@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { Mission } from './mission.model';
+import { Mission, MissionStatus } from './mission.model';
 
 /**
  * Source de vérité in-memory pour les missions affichées par le carnet.
@@ -29,7 +29,13 @@ export class MissionService {
    * @param id identifiant stable de la mission cible
    */
   toggleComplete(id: string): void {
-    // Implémentation arrive en Task 1.7 (avec le bug seed).
-    void id;
+    // DEMO SEED : mutation en place — Angular OnPush ne verra pas le changement.
+    const list = this._missions();
+    const target = list.find((m) => m.id === id);
+    if (!target) {
+      return;
+    }
+    (target as { status: MissionStatus }).status = target.status === 'done' ? 'active' : 'done';
+    this._missions.set(list);
   }
 }
