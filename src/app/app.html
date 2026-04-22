@@ -1,13 +1,22 @@
-<main class="container">
-  <h1>Carnet de missions</h1>
+<main class="mx-auto max-w-[640px]">
+  <h1 class="mb-6 text-3xl font-bold">Carnet de missions</h1>
 
   <!-- TODO: ajouter un filtre par statut (toutes / actives / terminées) -->
 
-  <ul class="missions">
+  <ul class="flex list-none flex-col gap-2 p-0">
     @for (mission of missions(); track mission.id) {
-      <li class="mission" [class.mission--done]="mission.status === 'done'">
-        <span class="mission__title">{{ mission.title }}</span>
-        <button type="button" class="mission__toggle" (click)="onToggle(mission.id)">
+      <li
+        class="flex items-center justify-between gap-4 rounded-lg border border-gray-200 bg-white px-4 py-3 transition-opacity"
+        [class.opacity-60]="mission.status === 'done'"
+      >
+        <span class="text-base" [class.line-through]="mission.status === 'done'">
+          {{ mission.title }}
+        </span>
+        <button
+          type="button"
+          class="cursor-pointer rounded-md border border-blue-500 bg-white px-3 py-1.5 text-sm text-blue-500 hover:bg-blue-50"
+          (click)="onToggle(mission.id)"
+        >
           @if (mission.status === 'done') {
             Rouvrir
           } @else {
